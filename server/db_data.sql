@@ -14,9 +14,17 @@ INSERT INTO materias VALUES
 (NULL,3,'Falto Diaz',1,'Educacion Fisica',3);  
 
 INSERT INTO alumnos VALUES
-(NULL,'Luna','Estanga',12345678,2),
-(NULL,'Santiago','Villarroel',12345678,3),
-(NULL,'Cristian','Roman',12345678,5),
-(NULL,'Aramis','Perez',12345678,2),
-(NULL,'Lucas','Brem',12345678,2);
+(NULL,'Luna','Estanga',1),
+(NULL,'Fabrizio','Jauregui',1),
+(NULL,'Lucas','Brem',1),
+(NULL,'Santiago', 'Villaroel', 1),
+(NULL, 'Florencia', 'Gonzales', 1),
+(NULL, 'Aramis', 'Perez Hurtado', 1),
+(NULL, 'Facundo', 'Vattino', 1),
+(NULL, 'Bruno', 'Zapico', 1),
 
+(NULL, 'Javier', 'Hernabdez', 2),
+(NULL,'Lucas', 'Rodriguez', 2),
+(NULL, 'Ulises', 'Bueno', 2),
+(NULL, 'Matias', 'Bottero', 2),
+(NULL, 'Santino', 'Villareal', 2);

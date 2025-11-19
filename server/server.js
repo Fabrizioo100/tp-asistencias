@@ -26,30 +26,7 @@ const connection = mysql.createConnection({
 });
 
 connection.connect(() => console.log('Base de datos conectada'));
-/*
-// =========== RUTAS ===========
-app.get('/alumnos', (req, res) => {
-  connection.query('SELECT * FROM alumnos', (err, results) => {
-    if (err) {
-      console.error(err);
-      return res.status(500).json({ error: 'Error al obtener alumnos' });
-    }
-    res.json(results);
-  });
 
-});
-app.get('/materias', (req, res) => {
-  connection.query('SELECT * FROM materias', (err, results) => {
-    if (err) {
-      console.error(err);
-      return res.status(500).json({ error: 'Error al obtener materias' });
-    }
-    res.json(results);
-  });
-  
-});
-
-*/
 app.get('/cursos', (req, res) => {
   connection.query('SELECT * from cursos', (err, results) => {
     if (err) {
@@ -60,12 +37,23 @@ app.get('/cursos', (req, res) => {
   });
 });
 
-
-
-
-
-
-
+app.get('/llenarTabla', (req, res) =>{
+  
+  //console.log(req.body)
+  const anio = req.query.anio
+  const division = req.query.division
+  
+  connection.query('select id from cursos where anio = ? and division =?', [anio , division], (err, results) => {
+    console.log("PARAMS:", req.query);
+    
+   const idCurso = results[0].id
+   console.log(idCurso)
+  connection.query('select id, nombres, apellidos from alumnos where curso = ?', [idCurso], (err, results) =>{
+    res.json(results);
+    })
+    
+  })
+  })
 
 // =========== LEVANTAR SERVIDOR ===========
 app.listen(PORT, () => {

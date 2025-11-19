@@ -8,7 +8,7 @@ USE alumnos;
 
 CREATE TABLE IF NOT EXISTS cursos (
     id INT PRIMARY KEY AUTO_INCREMENT,
-    curso INT,
+    anio INT,
     division INT,
     esp ENUM('Automotores','Ciclo Basico', 'Computacion'),
     aula INT
@@ -27,7 +27,6 @@ CREATE TABLE IF NOT EXISTS alumnos (
     id INT PRIMARY KEY AUTO_INCREMENT,
     nombres VARCHAR(50),
     apellidos VARCHAR(50),
-    dni INT,
     curso INT,
     FOREIGN KEY (curso) REFERENCES cursos(id)
 );
